@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1>Blood Donation Management</h1>
+    <ul>
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('donor')">Donor Registration</a></li>
+      <li><a href="#" onclick="showPage('donate'); loadDonorsSelect();">Donate Blood</a></li>
+      <li><a href="#" onclick="showPage('request')">Blood Request</a></li>
+      <li><a href="#" onclick="showPage('match')">Find Donor</a></li>
+      <li><a href="#" onclick="showPage('admin')">Admin Panel</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="home" class="page active">
+      <h2>Welcome to the Advanced Blood Donation Management System</h2>
+      <p>Register as a donor, submit blood requests, log donations, and help save lives.</p>
+    </section>
+    <section id="donor" class="page">
+      <h2>Donor Registration</h2>
+      <form id="donorForm">
+        <input type="text" placeholder="Name" name="name" required/>
+        <input type="email" placeholder="Email" name="email" required/>
+        <input type="text" placeholder="Blood Type (A+, B-, O+, etc.)" name="bloodType" required/>
+        <input type="date" name="lastDonation" required />
+        <input type="text" placeholder="Location" name="location" required/>
+        <button type="submit">Register</button>
+      </form>
+    </section>
+    <section id="donate" class="page">
+      <h2>Donate Blood</h2>
+      <form id="donateForm">
+        <select name="donorEmail" required></select>
+        <input type="date" name="donationDate" required/>
+        <button type="submit">Record Donation</button>
+      </form>
+      <h3>Donation History</h3>
+      <ul id="donationHistory"></ul>
+    </section>
+    <section id="request" class="page">
+      <h2>Submit Blood Request</h2>
+      <form id="requestForm">
+        <input type="text" placeholder="Hospital/Clinic Name" name="hospital" required/>
+        <input type="text" placeholder="Required Blood Type" name="bloodType" required/>
+        <input type="number" placeholder="Quantity (units)" name="quantity" required/>
+        <input type="text" placeholder="Location" name="location" required/>
+        <button type="submit">Request</button>
+      </form>
+    </section>
+    <section id="match" class="page">
+      <h2>Find Matching Donors</h2>
+      <form id="matchForm">
+        <input type="text" placeholder="Blood Type" name="bloodType" required/>
+        <input type="text" placeholder="Location" name="location" required/>
+        <button type="submit">Search</button>
+      </form>
+      <ul id="donorMatches"></ul>
+    </section>
+    <section id="admin" class="page">
+      <h2>Admin Panel</h2>
+      <div>
+        <button onclick="showAdminList('donors')">All Donors</button>
+        <button onclick="showAdminList('requests')">All Blood Requests</button>
+      </div>
+      <ul id="adminList"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>© 2025 Blood Donation Management System Demo</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
